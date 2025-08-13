@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PEHO — All-in-One Pet Care</title>
+<meta name="description" content="PEHO: Caregiver connection, shopping, vet & salon appointments, adoption and rehoming — all in one place." />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --lavender:#B9AEDC;         /* dull lavender base */
+    --lav-100:#EAE6F7;
+    --lav-200:#DAD2F1;
+    --lav-600:#7C6CB0;
+    --lav-700:#5E5192;
+    --ink:#2E2936;
+    --ink-soft:#4A4553;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 110% -10%, #cfc7ee40 0%, #0000 60%),
+      radial-gradient(1000px 500px at -10% 120%, #c3bbeb30 0%, #0000 55%),
+      var(--lavender);
+  }
+
+  /* ---------- Layout ---------- */
+  .container{width:min(1200px,92%);margin-inline:auto}
+  section{padding:80px 0}
+  .section-title{font-size:clamp(1.6rem,3.5vw,2.3rem);color:var(--lav-700);margin:0 0 .6rem}
+  .section-sub{color:var(--ink-soft);margin:0 0 2rem}
+
+  /* ---------- Header / Nav ---------- */
+  header{
+    position:fixed;inset-inline:0;top:0;z-index:50;
+    backdrop-filter:saturate(140%) blur(8px);
+    background:linear-gradient(180deg,#ffffffd8 0%,#ffffffb0 70%,#ffffff80 100%);
+    border-bottom:1px solid #ffffff6b;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--lav-700)}
+  .brand .logo{
+    width:46px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;
+    background:conic-gradient(from 210deg,#7C6CB0,#B9AEDC,#7C6CB0);
+    box-shadow:0 6px 16px #7c6cb033
+  }
+  nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+  nav a{text-decoration:none;color:var(--ink);font-weight:600;padding:.6rem .8rem;border-radius:10px;transition:.2s}
+  nav a:hover{background:var(--lav-100);color:var(--lav-700)}
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.1rem;border-radius:14px;
+    font-weight:700;letter-spacing:.2px;background:var(--lav-700);color:#fff;text-decoration:none;
+    box-shadow:0 8px 20px #5e519244;transform:translateY(0);transition:.25s
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px #5e51925c}
+  .btn.outline{background:#fff;color:var(--lav-700);border:2px solid var(--lav-700)}
+  /* .btnnn{
+    display:inline-flex;align-items:center;gap:20px;padding:20px 20px;border-radius:14px;
+    font-weight:700;letter-spacing:.2px;background:var(--lav-700);color:#fff;text-decoration:none;
+    box-shadow:0 8px 20px #5e519244;transform:translateY(0);transition:.25s
+  } */
+
+  /* ---------- Hero Carousel ---------- */
+  .hero{margin-top:72px;position:relative;min-height:78vh;display:grid;place-items:center;overflow:hidden}
+  .hero-track{position:absolute;inset:0;display:flex;transition:transform .8s ease}
+  .hero-slide{
+    min-width:100%;position:relative;background-size:cover;background-position:center;filter:saturate(105%);
+  }
+  .hero-slide::after{
+    content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00000070,#00000030);
+  }
+  .hero-content{
+    position:relative;z-index:2;text-align:center;color:#fff;padding:2rem 1rem;max-width:900px
+  }
+  .hero h1{font-size:clamp(2rem,4.2vw,3.3rem);margin:.2rem 0 .8rem}
+  .chip{display:inline-block;padding:.35rem .7rem;border-radius:999px;background:#ffffffb8;color:var(--lav-700);font-weight:800}
+  .hero-ctrl{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 .6rem;pointer-events:none
+  }
+  .hero-btn{
+    pointer-events:auto;border:none;border-radius:999px;padding:.6rem .75rem;background:#ffffffd8;cursor:pointer;
+    box-shadow:0 8px 18px #00000030;font-weight:900
+  }
+  .hero-dots{
+    position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:.4rem
+  }
+  .dot{
+    width:10px;height:10px;border-radius:50%;background:#ffffff90;border:2px solid #ffffff;opacity:.7;cursor:pointer
+  }
+  .dot.active{opacity:1;background:#fff}
+
+  /* ---------- Services cards ---------- */
+  .grid{display:grid;gap:1.2rem}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:960px){.grid.cols-3{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.grid.cols-3{grid-template-columns:1fr}}
+  .card{
+    background:#fff;border:1px solid #ffffff;border-radius:18px;padding:1.1rem;overflow:hidden;
+    box-shadow:0 10px 22px #00000012;transition:.25s;position:relative
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 30px #00000018}
+  .card img{width:100%;height:180px;object-fit:cover;border-radius:12px}
+  .card h3{margin:.9rem 0 .4rem;color:var(--lav-700)}
+  .card p{margin:0 0 .8rem;color:var(--ink-soft)}
+  .tag{position:absolute;top:12px;right:12px;display:inline-block;padding:.35rem .7rem;border-radius:999px;background:#ffffffe0;color:var(--lav-700);font-weight:800}
+
+  /* ---------- Feature details ---------- */
+  .feature{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:1.4rem;align-items:center;
+    background:linear-gradient(180deg,#ffffffaa,#ffffff88);border:1px solid #ffffff;box-shadow:0 10px 26px #00000012;border-radius:24px;padding:1.4rem
+  }
+  .feature .visual{position:relative}
+  .feature .visual img{width:100%;border-radius:18px;box-shadow:0 14px 30px #00000025}
+  .feature .visual .caption{
+    position:absolute;bottom:10px;left:10px;background:#ffffffd8;padding:.35rem .6rem;border-radius:10px;font-weight:700;color:var(--lav-700)
+  }
+  @media (max-width:960px){.feature{grid-template-columns:1fr}}
+
+  /* ---------- Contact ---------- */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+  @media (max-width:900px){.contact{grid-template-columns:1fr}}
+  /* .info{
+    display:flex;gap:.7 rem;align-items:center;background:var(--lav-100);
+    padding:.8rem;border-radius:12px;border:1px solid #ffffff;color:var(--lav-700);font-weight:700
+  } */
+   .info{
+    display:flex;gap:10px;align-items:center;background:var(--lav-100);
+    padding:10px;border-radius:12px;border:20px solid #ffffff;color:var(--lav-700);font-weight:700
+  }
+  .field{display:grid;gap:.4rem}
+  input,textarea{
+    width:100%;padding:.9rem;border-radius:12px;border:1px solid #e8e3fb;background:#fafaff;font:inherit;outline:none
+  }
+  input:focus,textarea:focus{box-shadow:0 0 0 4px #7c6cb022;border-color:#7C6CB0}
+
+  /* ---------- Reveal animations ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  /* ---------- Footer ---------- */
+  footer{color:#fff;background:linear-gradient(180deg,var(--lav-700),#43376f);padding:26px 0;margin-top:32px}
+  .foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+  .logo-sm{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;background:conic-gradient(from 210deg,#7C6CB0,#B9AEDC,#7C6CB0)}
+</style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="PEHO home">
+        <!-- <span class="logo">🐾</span><strong>PEHO</strong> -->
+         <span class="logo">
+  <img src="peho_logo.jpg" alt="PEHO Logo" style="height: 30px; vertical-align: middle; border-radius: 8px;">
+</span>
+<strong>PEHO</strong>
+
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <!-- <li><a href="#services">Services</a></li> -->
+          <!-- <li><a href="#caregiver">Caregiver</a></li>
+          <li><a href="#shopping">Shopping</a></li>
+          <li><a href="#vet">Vet</a></li>
+          <li><a href="#grooming">Grooming</a></li>
+          <li><a href="#adoption">Adoption</a></li>
+          <li><a href="#rehoming">Rehome</a></li> -->
+          <!-- <li><a href="#contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn" href="#services">Explore    </a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero (feature-focused carousel) -->
+  <section id="home" class="hero">
+    <div class="hero-track" id="heroTrack">
+      <!-- Each slide = one feature -->
+       <div class="hero-slide" style="background-image:url('peho_back.jpg')">
+        <div class="hero-content container">
+          <!-- <span class="chip"></span> -->
+          <h1>PEHO</h1>
+          <p>Peho makes pet care personal — connecting caring owners, loving pet sitters, and trusted pros. From playtime to vet visits, your pet gets the same love you give, all in one place.</p>
+          <!-- <a href="#shopping" class="btn">Browse services</a> -->
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('pet_sitters.jpg')">
+        <div class="hero-content container">
+          <span class="chip">Caregiver Connection</span>
+          <h1>Trusted sitters from your neighborhood</h1>
+          <p>See experience, breeds accepted, reviews & availability. Book and pay in seconds.</p>
+          <!-- <a href="#caregiver" class="btn">Learn more</a> -->
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('pet_toy.jpg')">
+        <div class="hero-content container">
+          <span class="chip">Shopping</span>
+          <h1>Food, toys, grooming, meds — curated</h1>
+          <p>Quality supplies with community ratings and repeat subscription options.</p>
+          <!-- <a href="#shopping" class="btn">Browse services</a> -->
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('vetlanding2.jpg')">
+        <div class="hero-content container">
+          <span class="chip">Doctor Appointments</span>
+          <h1>Top vets, in-clinic or tele-consult</h1>
+          <p>Search by specialization and availability. Smart reminders & digital records.</p>
+          <!-- <a href="#vet" class="btn">Find a vet</a> -->
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('pet_grroming_landing.jpg')">
+        <div class="hero-content container">
+          <span class="chip">Grooming</span>
+          <h1>Salon sparkle or home grooming</h1>
+          <p>Transparent packages, pickup & drop options, and verified professionals.</p>
+          <!-- <a href="#grooming" class="btn">See options</a> -->
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('bestfriend_landing.jpg')">
+        <div class="hero-content container">
+          <span class="chip">Adoption</span>
+          <h1>Find your new best friend</h1>
+          <p>Discover adoptable pets nearby and connect with shelters & NGOs.</p>
+          <!-- <a href="#adoption" class="btn">Start here</a> -->
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('missing_landing.jpg')">
+        <div class="hero-content container">
+          <span class="chip">Find your Missing pet</span>
+          <h1>When a Pet Goes Missing, Act Wisely</h1>
+<p>Share your pet’s details, set search alerts, and connect with the best rescuers to bring them home safely.</p>
+
+          <!-- <a href="#rehoming" class="btn">Find</a> -->
+        </div>
+      </div>
+    </div>
+    <!-- control -->
+    <div class="hero-ctrl container" aria-hidden="true">
+      <button class="hero-btn" id="heroPrev" aria-label="Previous slide">‹</button>
+      <button class="hero-btn" id="heroNext" aria-label="Next slide">›</button>
+    </div>
+    <div class="hero-dots" id="heroDots" aria-label="Slide navigation"></div>
+  </section>
+
+  <!-- Services cards -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title reveal">Everything your pet needs, in one place</h2>
+      <p class="section-sub reveal">Six pillars that make PEHO your pet’s favorite app.</p>
+
+      <div class="grid cols-3">
+        <article class="card reveal">
+          <span class="tag">Nearby</span>
+          <img src="caregiver.jpg" alt="Caregiver connection">
+          <h3>Caregiver Connection</h3>
+          <p>Discover trusted pet parents and sitters around you. See reviews, experience, and breeds accepted.</p>
+          <!-- <a class="btn outline" href="#caregiver">Learn more</a> -->
+        </article>
+
+        <article class="card reveal">
+          <span class="tag">Essentials</span>
+          <img src="dog_shopping.jpg" alt="Shopping supplies">
+          <h3>Shopping</h3>
+          <p>Curated food, toys, grooming, meds & accessories. Subscriptions for repeat orders.</p>
+          <!-- <a class="btn outline" href="#shopping">Learn more</a> -->
+        </article>
+
+        <article class="card reveal">
+          <span class="tag">Health</span>
+          <img src="vet.jpg" alt="Vet visit">
+          <h3>Doctor Appointments</h3>
+          <p>Find vets by specialization and availability. Book clinic visits or tele-consults with reminders.</p>
+          <!-- <a class="btn outline" href="#vet">Learn more</a> -->
+        </article>
+
+        <article class="card reveal">
+          <span class="tag">Grooming</span>
+          <img src="dog_grooming.jpg" alt="Dog grooming">
+          <h3>Salon & Grooming</h3>
+          <p>Top-rated salons with transparent packages. Choose pickup/drop or in-home grooming.</p>
+          <!-- <a class="btn outline" href="#grooming">Learn more</a> -->
+        </article>
+
+        <article class="card reveal">
+          <span class="tag">Community</span>
+          <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?auto=format&fit=crop&w=1600&q=80" alt="Adoption moment">
+          <h3>Adoption</h3>
+          <p>Browse adoptable pets by age, breed and location. Connect with shelters and NGOs.</p>
+          <!-- <a class="btn outline" href="#adoption">Learn more</a> -->
+        </article>
+
+        <article class="card reveal">
+          <span class="tag">Rehome</span>
+          <img src="adopt.jpg" alt="Rehoming care">
+          <h3>Give for Adoption</h3>
+          <p>Rehome responsibly with guidance and transparent profiles of prospective adopters.</p>
+          <!-- <a class="btn outline" href="#rehoming">Learn more</a> -->
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Details
+  <section id="caregiver">
+    <div class="container">
+      <h2 class="section-title reveal">Caregiver Connection</h2>
+      <p class="section-sub reveal">Verified sitters and pet parents near you — with clear rates, availability and reviews.</p>
+      <div class="feature">
+        <div class="visual reveal">
+          <img src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?auto=format&fit=crop&w=1600&q=80" alt="Sitter with dog">
+          <span class="caption">Trusted neighbors • Easy booking</span>
+        </div>
+        <div class="reveal">
+          <h3 style="margin-top:0;color:var(--lav-700)">What you get</h3>
+          <ul style="margin:.6rem 0 1rem; padding-left:1.1rem; line-height:1.7">
+            <li>Profiles with experience, breeds accepted and certifications.</li>
+            <li>Transparent pricing, secure in-app payments and receipts.</li>
+            <li>Chat, photo updates and emergency contact sharing.</li>
+          </ul>
+          <a class="btn" href="#services">Back to services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shopping">
+    <div class="container">
+      <h2 class="section-title reveal">Shopping</h2>
+      <p class="section-sub reveal">From daily food to grooming and play — curated, rated and delivered.</p>
+      <div class="feature">
+        <div class="visual reveal">
+          <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=1600&q=80" alt="Pet supplies">
+          <span class="caption">Curated essentials</span>
+        </div>
+        <div class="reveal">
+          <h3 style="margin-top:0;color:var(--lav-700)">Highlights</h3>
+          <ul style="margin:.6rem 0 1rem; padding-left:1.1rem; line-height:1.7">
+            <li>Vetted brands with community ratings and reviews.</li>
+            <li>Subscriptions for repeat orders (food, litter, meds).</li>
+            <li>Smart recommendations based on pet profile & age.</li>
+          </ul>
+          <a class="btn" href="#services">Back to services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vet">
+    <div class="container">
+      <h2 class="section-title reveal">Doctor Appointments</h2>
+      <p class="section-sub reveal">Find the right vet, book instantly, get reminders — in-clinic or tele-consult.</p>
+      <div class="feature">
+        <div class="visual reveal">
+          <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?auto=format&fit=crop&w=1600&q=80" alt="Vet checkup">
+          <span class="caption">Qualified care</span>
+        </div>
+        <div class="reveal">
+          <h3 style="margin-top:0;color:var(--lav-700)">Highlights</h3>
+          <ul style="margin:.6rem 0 1rem; padding-left:1.1rem; line-height:1.7">
+            <li>Search by specialization, location and urgency.</li>
+            <li>Tele-consults with digital prescription and notes.</li>
+            <li>Vaccination schedules & health record reminders.</li>
+          </ul>
+          <a class="btn" href="#services">Back to services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="grooming">
+    <div class="container">
+      <h2 class="section-title reveal">Salon & Grooming</h2>
+      <p class="section-sub reveal">Shiny coats and happy tails — at salons or at home.</p>
+      <div class="feature">
+        <div class="visual reveal">
+          <img src="https://images.unsplash.com/photo-1601758064138-1a7d3b5e4383?auto=format&fit=crop&w=1600&q=80" alt="Pet grooming session">
+          <span class="caption">Salon sparkle</span>
+        </div>
+        <div class="reveal">
+          <h3 style="margin-top:0;color:var(--lav-700)">Highlights</h3>
+          <ul style="margin:.6rem 0 1rem; padding-left:1.1rem; line-height:1.7">
+            <li>Transparent packages: bath, trim, nails, de-shedding.</li>
+            <li>Pick-up & drop or home grooming (select areas).</li>
+            <li>Ratings, photos and hygiene standards displayed.</li>
+          </ul>
+          <a class="btn" href="#services">Back to services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="adoption">
+    <div class="container">
+      <h2 class="section-title reveal">Adoption</h2>
+      <p class="section-sub reveal">Bring home a forever friend — with guidance and community support.</p>
+      <div class="feature">
+        <div class="visual reveal">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1600&q=80" alt="Owner with dog">
+          <span class="caption">Find your match</span>
+        </div>
+        <div class="reveal">
+          <h3 style="margin-top:0;color:var(--lav-700)">Highlights</h3>
+          <ul style="margin:.6rem 0 1rem; padding-left:1.1rem; line-height:1.7">
+            <li>Browse by age, size, temperament and location.</li>
+            <li>Partnered shelters & NGOs with verified processes.</li>
+            <li>Post-adoption tips and onboarding checklists.</li>
+          </ul>
+          <a class="btn" href="#services">Back to services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rehoming">
+    <div class="container">
+      <h2 class="section-title reveal">Give for Adoption</h2>
+      <p class="section-sub reveal">If life changes, rehome with dignity and care.</p>
+      <div class="feature">
+        <div class="visual reveal">
+          <img src="https://images.unsplash.com/photo-1578863660416-78f3050f2d1b?auto=format&fit=crop&w=1600&q=80" alt="Cat at home">
+          <span class="caption">Responsible rehoming</span>
+        </div>
+        <div class="reveal">
+          <h3 style="margin-top:0;color:var(--lav-700)">Highlights</h3>
+          <ul style="margin:.6rem 0 1rem; padding-left:1.1rem; line-height:1.7">
+            <li>Create a detailed pet profile with health records.</li>
+            <li>Review applications; choose the best adopter.</li>
+            <li>Optional NGO mediation and home-check support.</li>
+          </ul>
+          <a class="btn" href="#services">Back to services</a>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">Contact Us</h2>
+      <p class="section-sub reveal">We’re happy to collaborate with vets, salons, NGOs, brands, and fellow pet parents.</p>
+      <div class="contact">
+        <div class="reveal">
+          <div class="info">✉ &nbsp; <a href="mailto:peho112025@gmail.com" style="color:inherit;text-decoration:none;">peho112025@gmail.com</a></div>
+          <div class="info">📞 &nbsp; <a href="tel:+91 9080033472" style="color:inherit;text-decoration:none;">+91 9080033472</a></div>
+          <!-- <div class="info" href="mailto:peho112025@gmail.com">Email directly</div> -->
+           <!-- <a class="btn" href="mailto:peho112025@gmail.com">Email directly</a> -->
+          <!-- <p style="margin-top:.6rem;color:var(--ink-soft)">Prefer email? We typically reply within one business day.</p> -->
+        </div>
+        <!-- <form class="reveal" onsubmit="event.preventDefault(); alert('Thanks! This is a static demo — wire it to your email backend later.');">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" required placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="msg">Message</label>
+            <textarea id="msg" rows="5" required placeholder="Tell us what you have in mind..."></textarea>
+          </div>-->
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"> 
+            <!-- <button class="btn" type="submit"><p>Send us your queries and we'll respond quickly.</p><h1>Email directly</h1></button> -->
+            <a class="btn outline" href="mailto:peho112025@gmail.com"><h1>Email directly</h1><br><p>Talk to our team directly for any queries</p></a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container foot">
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <!-- <span class="logo-sm" aria-hidden="true">🐾</span> -->
+         <span class="logo">
+  <img src="peho_logo.jpg" alt="PEHO Logo" style="height: 30px; vertical-align: middle; border-radius: 8px;">
+</span>
+<strong>PEHO</strong>
+        <span style="opacity:.85">© 2025</span>
+      </div>
+      <!-- <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="#services" style="color:#e7e3ff;text-decoration:none">Services</a>
+        <a href="#caregiver" style="color:#e7e3ff;text-decoration:none">Caregiver</a>
+        <a href="#vet" style="color:#e7e3ff;text-decoration:none">Vet</a>
+        <a href="#grooming" style="color:#e7e3ff;text-decoration:none">Grooming</a>
+        <a href="#adoption" style="color:#e7e3ff;text-decoration:none">Adoption</a>
+        <a href="#rehoming" style="color:#e7e3ff;text-decoration:none">Rehome</a>
+        <a href="#contact" style="color:#e7e3ff;text-decoration:none">Contact</a>
+      </div> -->
+    </div>
+  </footer>
+
+  <!-- JavaScript: hero slider, dots/arrows, reveal on scroll -->
+  <script>
+    // --- Reveal on scroll ---
+    (function(){
+      const io = new IntersectionObserver(entries=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            e.target.classList.add('show');
+            io.unobserve(e.target);
+          }
+        });
+      },{threshold:.14});
+      document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    })();
+
+    // --- Hero carousel with dots + arrows + autoplay ---
+    (function(){
+      const track = document.getElementById('heroTrack');
+      const slides = Array.from(track.children);
+      const prev = document.getElementById('heroPrev');
+      const next = document.getElementById('heroNext');
+      const dotsWrap = document.getElementById('heroDots');
+
+      let idx = 0, timer;
+
+      // build dots
+      slides.forEach((_,i)=>{
+        const d = document.createElement('button');
+        d.className = 'dot' + (i===0?' active':'');
+        d.setAttribute('aria-label','Go to slide ' + (i+1));
+        d.addEventListener('click', ()=>go(i,true));
+        dotsWrap.appendChild(d);
+      });
+      const dots = Array.from(dotsWrap.children);
+
+      function update(){
+track.style.transform = `translateX(-${idx * 100}%)`;
+        dots.forEach((d,i)=>d.classList.toggle('active', i===idx));
+      }
+      function go(n, user=false){
+        idx = (n + slides.length) % slides.length;
+        update();
+        if(user) restart();
+      }
+      function nextSlide(){ go(idx+1); }
+      function prevSlide(){ go(idx-1,true); }
+
+      next.addEventListener('click', ()=>go(idx+1,true));
+      prev.addEventListener('click', prevSlide);
+
+      function restart(){
+        clearInterval(timer);
+        timer = setInterval(nextSlide, 5000);
+      }
+      restart();
+
+      // pause on hover (desktop)
+      track.addEventListener('mouseenter', ()=>clearInterval(timer));
+      track.addEventListener('mouseleave', restart);
+
+      // swipe (mobile)
+      let startX = 0;
+      track.addEventListener('touchstart', e=>{ startX = e.touches[0].clientX; clearInterval(timer); }, {passive:true});
+      track.addEventListener('touchend', e=>{
+        const dx = e.changedTouches[0].clientX - startX;
+        if(Math.abs(dx) > 40) (dx < 0 ? nextSlide() : prevSlide());
+        restart();
+      });
+    })();
+  </script>
+</body>
+</html>
